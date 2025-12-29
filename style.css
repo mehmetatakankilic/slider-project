@@ -1,0 +1,61 @@
+/* Tüm elemanlar için kutu modelini sıfırla */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* Ekranın tamamını kapla ve içeriği tam ortaya getir */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  background-color: #f0f0f0; /* Hafif bir arka plan rengi iyi durur */
+}
+
+/* Sadece tek bir resmin göründüğü ana çerçeve */
+.sliderContainer {
+  width: 700px;
+  height: 500px;
+  overflow: hidden; /* Çerçevenin dışına taşan diğer resimleri gizle */
+  border-radius: 20px;
+  /* Gölge efekti (Derinlik katar) */
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  position: relative; /* İkonları buna göre konumlandırmak için */
+}
+
+/* Resimlerin yan yana dizildiği kapsayıcı */
+.imageContainer {
+  display: flex; /* Resimleri alt alta değil yan yana dizer */
+  transition: transform 0.4s ease-in-out; /* Kayma animasyonu yumuşak olsun */
+}
+
+/* İkonların genel özellikleri */
+.icon {
+  position: absolute; /* SliderContainer'a göre konumlan */
+  color: white;
+  top: 50%; /* Dikeyde ortala */
+  transform: translateY(-50%); /* Tam ortalamak için ince ayar */
+  cursor: pointer;
+  font-size: 25px;
+  background-color: rgba(0, 0, 0, 0.5); /* Okların arkasına hafif siyahlık */
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.icon:hover {
+  background-color: white;
+  color: black;
+}
+
+/* Sol ok konumu */
+.prev {
+  left: 10px;
+}
+
+/* Sağ ok konumu */
+.next {
+  right: 10px;
+}
